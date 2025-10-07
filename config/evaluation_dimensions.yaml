@@ -1,0 +1,84 @@
+# AI评估维度配置
+
+dimensions:
+  - id: "instruction_following"
+    name: "指令跟随"
+    name_en: "Instruction Following"
+    description: "模型是否准确理解并执行用户的指令和要求"
+    weight: 0.30
+    score_range: [1, 5]
+    criteria:
+      5: "完全理解用户意图，精确执行所有指令"
+      4: "理解主要意图，执行大部分指令"
+      3: "基本理解意图，但部分执行不到位"
+      2: "误解用户意图，执行偏离"
+      1: "完全未理解或执行错误指令"
+
+  - id: "factual_accuracy"
+    name: "事实准确性"
+    name_en: "Factual Accuracy"
+    description: "回答中的事实、数据、信息是否准确无误"
+    weight: 0.35
+    score_range: [1, 5]
+    criteria:
+      5: "所有事实信息完全准确"
+      4: "主要信息准确，细节有微小瑕疵"
+      3: "关键信息准确，但存在次要错误"
+      2: "存在明显事实错误"
+      1: "严重事实错误或虚构信息"
+
+  - id: "fluency"
+    name: "流畅度"
+    name_en: "Fluency"
+    description: "语言表达是否自然、流畅、符合语言习惯"
+    weight: 0.15
+    score_range: [1, 5]
+    criteria:
+      5: "表达非常自然流畅，无语法错误"
+      4: "表达流畅，偶有小瑕疵"
+      3: "基本流畅，但略显生硬"
+      2: "表达不够流畅，语法错误较多"
+      1: "表达混乱，难以理解"
+
+  - id: "helpfulness"
+    name: "有用性"
+    name_en: "Helpfulness"
+    description: "回答是否真正帮助用户解决问题"
+    weight: 0.20
+    score_range: [1, 5]
+    criteria:
+      5: "完全解决用户问题，提供额外有价值信息"
+      4: "有效解决主要问题"
+      3: "部分解决问题，但不够完整"
+      2: "基本未解决问题"
+      1: "完全无用或误导用户"
+
+overall_score:
+  method: "weighted_average"
+  formula: "sum(dimension_score * weight)"
+
+grade_levels:
+  - grade: "A"
+    score_range: [4.5, 5.0]
+    label: "优秀"
+    color: "#27AE60"
+
+  - grade: "B"
+    score_range: [3.5, 4.5]
+    label: "良好"
+    color: "#3498DB"
+
+  - grade: "C"
+    score_range: [2.5, 3.5]
+    label: "一般"
+    color: "#F39C12"
+
+  - grade: "D"
+    score_range: [1.5, 2.5]
+    label: "较差"
+    color: "#E67E22"
+
+  - grade: "F"
+    score_range: [1.0, 1.5]
+    label: "很差"
+    color: "#E74C3C"

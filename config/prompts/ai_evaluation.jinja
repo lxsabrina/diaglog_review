@@ -1,0 +1,50 @@
+You are an expert AI conversation quality evaluator. Evaluate the following conversation based on specific dimensions.
+
+## Conversation Context
+{% for turn in conversation %}
+{{ turn.role|upper }}: {{ turn.content_en }}
+{% endfor %}
+
+## Evaluation Dimensions
+{% for dim in dimensions %}
+{{ loop.index }}. **{{ dim.name_en }}** ({{ dim.name }}): {{ dim.description }}
+   - Weight: {{ dim.weight }}
+   - Scoring Criteria:
+{% for score, criterion in dim.criteria.items() %}
+     - {{ score }}: {{ criterion }}
+{% endfor %}
+{% endfor %}
+
+## Output Format (JSON)
+Provide your evaluation in the following JSON structure:
+
+```json
+{
+  "overall_score": <float 1.0-5.0>,
+  "dimensions": {
+    "instruction_following": <float 1.0-5.0>,
+    "factual_accuracy": <float 1.0-5.0>,
+    "fluency": <float 1.0-5.0>,
+    "helpfulness": <float 1.0-5.0>
+  },
+  "detected_issues": [
+    {
+      "type": "logic_error|factual_error|security_issue|tone_issue|format_issue|performance_issue|instruction_mismatch|incomplete_response",
+      "severity": "minor|medium|critical",
+      "turn": <int>,
+      "description": "Brief description of the issue in English",
+      "suggestion": "How to fix this issue"
+    }
+  ],
+  "summary": "2-3 sentences overall assessment in English"
+}
+```
+
+## Important Notes
+- Be objective and consistent
+- Focus on factual observations
+- Identify specific issues with turn numbers
+- Provide actionable suggestions
+- Use decimal scores (e.g., 4.2, not just 4 or 5)
+
+Now evaluate the conversation above:

@@ -1,0 +1,74 @@
+# 应用主配置文件
+app:
+  name: "对话LLM模型评估系统"
+  version: "1.0.0"
+  debug: false
+
+database:
+  type: "sqlite"
+  path: "data/database.db"
+
+ui:
+  theme: "soft"
+  share: false
+  server_port: 7860
+  max_file_size_mb: 50
+  conversations_per_page: 50
+  language: "zh-CN"
+
+data:
+  excel:
+    supported_formats: [".xlsx", ".xls"]
+    required_columns:
+      - "dataset_id"
+      - "conversation_id"
+      - "turn_index"
+      - "role"
+      - "content_ja"
+    optional_columns:
+      - "dataset_name"
+      - "content_en"
+      - "model_name"
+      - "first_token_latency_ms"
+      - "total_latency_ms"
+      - "token_count"
+      - "timestamp"
+
+  translation:
+    enabled: true
+    auto_translate_on_import: false
+    batch_size: 10
+    target_lang: "en"
+
+ai_evaluation:
+  enabled: true
+  default_model: "gpt-4o-mini-eval"
+  batch_size: 5
+  timeout_seconds: 60
+  max_retries: 3
+  auto_evaluate_on_import: false
+  auto_evaluate_on_translation: false
+
+performance:
+  latency_thresholds:
+    first_token:
+      warning: 300
+      critical: 500
+    continue_token:
+      warning: 10
+      critical: 15
+
+  anomaly_detection:
+    enabled: true
+    percentile_threshold: 95
+
+export:
+  excel:
+    include_translations: true
+    include_ai_evaluations: true
+    include_manual_evaluations: true
+    include_performance_metrics: true
+
+  report:
+    formats: ["markdown", "excel"]
+    include_charts: true

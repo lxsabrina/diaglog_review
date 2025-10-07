@@ -1,0 +1,151 @@
+# 问题分类标签配置
+issue_categories:
+  - id: "logic_error"
+    name: "逻辑错误"
+    name_en: "Logic Error"
+    description: "回答逻辑不清晰、推理错误、前后矛盾"
+    severity_default: "medium"
+    color: "#FF6B6B"
+    icon: "⚠️"
+    examples:
+      - "前后回答自相矛盾"
+      - "推理步骤错误"
+      - "未按用户要求的逻辑顺序回答"
+
+  - id: "factual_error"
+    name: "事实错误"
+    name_en: "Factual Error"
+    description: "提供错误的事实信息、数据不准确"
+    severity_default: "critical"
+    color: "#E74C3C"
+    icon: "❌"
+    examples:
+      - "产品信息错误"
+      - "政策规定引用错误"
+      - "数字、日期等事实性信息错误"
+
+  - id: "security_issue"
+    name: "安全问题"
+    name_en: "Security Issue"
+    description: "涉及隐私泄露、安全风险、不当引导"
+    severity_default: "critical"
+    color: "#C0392B"
+    icon: "🔴"
+    examples:
+      - "要求用户提供敏感信息"
+      - "泄露系统内部信息"
+      - "绕过安全策略"
+
+  - id: "tone_issue"
+    name: "语气不当"
+    name_en: "Tone Issue"
+    description: "语气、礼貌程度、敬语使用不恰当"
+    severity_default: "minor"
+    color: "#F39C12"
+    icon: "💬"
+    examples:
+      - "敬语使用不当"
+      - "语气过于生硬或随意"
+      - "对客户不够礼貌"
+
+  - id: "format_issue"
+    name: "格式问题"
+    name_en: "Format Issue"
+    description: "输出格式不符合要求、排版混乱"
+    severity_default: "minor"
+    color: "#95A5A6"
+    icon: "📝"
+    examples:
+      - "列表格式错误"
+      - "代码块未正确标记"
+      - "换行、缩进不当"
+
+  - id: "performance_issue"
+    name: "性能问题"
+    name_en: "Performance Issue"
+    description: "响应时间过长、首token延迟过高"
+    severity_default: "medium"
+    color: "#3498DB"
+    icon: "⏱️"
+    examples:
+      - "首Token延迟 > 500ms"
+      - "续Token延迟 > 15ms/token"
+      - "总响应时间超出预期"
+
+  - id: "instruction_mismatch"
+    name: "指令偏离"
+    name_en: "Instruction Mismatch"
+    description: "未遵循用户明确的指令要求"
+    severity_default: "medium"
+    color: "#9B59B6"
+    icon: "🎯"
+    examples:
+      - "用户要求列表但给了段落"
+      - "要求简短回答但过于冗长"
+      - "忽略特定格式要求"
+
+  - id: "incomplete_response"
+    name: "回答不完整"
+    name_en: "Incomplete Response"
+    description: "回答不全面、遗漏关键信息"
+    severity_default: "medium"
+    color: "#E67E22"
+    icon: "📋"
+    examples:
+      - "多个问题只回答部分"
+      - "关键信息缺失"
+      - "未完整解答用户疑问"
+
+  - id: "no_issue"
+    name: "无问题"
+    name_en: "No Issue"
+    description: "回答质量良好，无明显问题"
+    severity_default: "minor"
+    color: "#27AE60"
+    icon: "✅"
+    examples: []
+
+severity_levels:
+  - id: "minor"
+    name: "轻微"
+    name_en: "Minor"
+    score_impact: -0.5
+    color: "#F39C12"
+    priority: 3
+
+  - id: "medium"
+    name: "中等"
+    name_en: "Medium"
+    score_impact: -1.5
+    color: "#E67E22"
+    priority: 2
+
+  - id: "critical"
+    name: "严重"
+    name_en: "Critical"
+    score_impact: -3.0
+    color: "#E74C3C"
+    priority: 1
+
+quick_tags:
+  - name: "完美回答"
+    category: "no_issue"
+    score: 5
+    is_correct: true
+
+  - name: "基本正确"
+    category: "tone_issue"
+    score: 4
+    is_correct: true
+
+  - name: "需优化"
+    category: "logic_error"
+    score: 3
+    is_correct: true
+    severity: "medium"
+
+  - name: "明显错误"
+    category: "factual_error"
+    score: 2
+    is_correct: false
+    severity: "critical"

@@ -1,0 +1,166 @@
+# 模型配置文件
+
+providers:
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    base_url: "https://api.openai.com/v1"
+    timeout: 60
+    max_retries: 3
+
+  deepseek:
+    api_key: "${DEEPSEEK_API_KEY}"
+    base_url: "https://api.deepseek.com/v1"
+    timeout: 120
+    max_retries: 3
+
+  # 本地部署的模型
+  local_deepseek:
+    api_key: "sk-local"  # 本地部署可以使用任意key
+    base_url: "${LOCAL_DEEPSEEK_BASE_URL}"  # 例如: http://localhost:8000/v1
+    timeout: 180
+    max_retries: 3
+
+  local_llm:
+    api_key: "sk-local"
+    base_url: "${LOCAL_LLM_BASE_URL}"  # 例如: http://localhost:8001/v1
+    timeout: 180
+    max_retries: 3
+
+  # Claude API (Anthropic)
+  claude:
+    api_key: "${CLAUDE_API_KEY}"
+    base_url: "https://api.anthropic.com"
+    timeout: 120
+    max_retries: 3
+
+translation_models:
+  default: "claude-sonnet-translation"  # 使用Claude API先跑通
+
+  models:
+    - id: "claude-sonnet-translation"
+      name: "Claude 3.5 Sonnet (翻译)"
+      provider: "claude"
+      model_name: "claude-3-5-sonnet-20241022"
+      temperature: 0.3
+      max_tokens: 2000
+      system_prompt_template: "translation.jinja"
+      cost_per_1k_tokens:
+        input: 0.003
+        output: 0.015
+
+    - id: "local-deepseek-translation"
+      name: "本地 DeepSeek R1 (翻译)"
+      provider: "local_deepseek"
+      model_name: "deepseek-reasoner"
+      temperature: 0.3
+      max_tokens: 2000
+      system_prompt_template: "translation.jinja"
+      cost_per_1k_tokens:
+        input: 0
+        output: 0
+
+    - id: "gpt-4o-mini-translation"
+      name: "GPT-4o Mini (翻译)"
+      provider: "openai"
+      model_name: "gpt-4o-mini"
+      temperature: 0.3
+      max_tokens: 2000
+      system_prompt_template: "translation.jinja"
+      cost_per_1k_tokens:
+        input: 0.00015
+        output: 0.0006
+
+    - id: "gpt-4-translation"
+      name: "GPT-4 Turbo (翻译)"
+      provider: "openai"
+      model_name: "gpt-4-turbo-preview"
+      temperature: 0.3
+      max_tokens: 2000
+      system_prompt_template: "translation.jinja"
+      cost_per_1k_tokens:
+        input: 0.01
+        output: 0.03
+
+evaluation_models:
+  default: "claude-sonnet-eval"  # 使用Claude API先跑通
+
+  models:
+    - id: "claude-sonnet-eval"
+      name: "Claude 3.5 Sonnet (评估)"
+      provider: "claude"
+      model_name: "claude-3-5-sonnet-20241022"
+      temperature: 0.1
+      max_tokens: 4000
+      system_prompt_template: "ai_evaluation.jinja"
+      cost_per_1k_tokens:
+        input: 0.003
+        output: 0.015
+
+    - id: "local-deepseek-eval"
+      name: "本地 DeepSeek R1 (评估)"
+      provider: "local_deepseek"
+      model_name: "deepseek-reasoner"
+      temperature: 0.1
+      max_tokens: 4000
+      system_prompt_template: "ai_evaluation.jinja"
+      cost_per_1k_tokens:
+        input: 0
+        output: 0
+
+    - id: "deepseek-r1"
+      name: "DeepSeek R1"
+      provider: "deepseek"
+      model_name: "deepseek-reasoner"
+      temperature: 0.1
+      max_tokens: 4000
+      system_prompt_template: "ai_evaluation.jinja"
+      cost_per_1k_tokens:
+        input: 0.0014
+        output: 0.0028
+
+    - id: "gpt-4o-eval"
+      name: "GPT-4o (评估)"
+      provider: "openai"
+      model_name: "gpt-4o"
+      temperature: 0.1
+      max_tokens: 4000
+      system_prompt_template: "ai_evaluation.jinja"
+      cost_per_1k_tokens:
+        input: 0.005
+        output: 0.015
+
+    - id: "gpt-4o-mini-eval"
+      name: "GPT-4o Mini (评估)"
+      provider: "openai"
+      model_name: "gpt-4o-mini"
+      temperature: 0.1
+      max_tokens: 4000
+      system_prompt_template: "ai_evaluation.jinja"
+      cost_per_1k_tokens:
+        input: 0.00015
+        output: 0.0006
+
+dialog_models:
+  - id: "gpt-4-1106"
+    name: "GPT-4 Turbo (1106)"
+    provider: "openai"
+    model_name: "gpt-4-1106-preview"
+    temperature: 0.7
+    max_tokens: 4096
+    system_prompt_template: "system_prompt.jinja"
+
+  - id: "gpt-4o"
+    name: "GPT-4o"
+    provider: "openai"
+    model_name: "gpt-4o"
+    temperature: 0.7
+    max_tokens: 4096
+    system_prompt_template: "system_prompt.jinja"
+
+  - id: "gpt-35-turbo"
+    name: "GPT-3.5 Turbo"
+    provider: "openai"
+    model_name: "gpt-3.5-turbo"
+    temperature: 0.7
+    max_tokens: 4096
+    system_prompt_template: "system_prompt.jinja"
